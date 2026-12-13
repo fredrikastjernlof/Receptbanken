@@ -6,8 +6,12 @@ import AppBanner from './components/AppBanner.vue'
 </script>
 
 <template>
-  <AppHeader />
-  <AppBanner />
-  <RouterView />
-  <AppFooter />
+  <div class="d-flex flex-column min-vh-100">
+    <AppHeader />
+    <AppBanner />
+    <div class="flex-grow-1">
+      <RouterView />
+    </div>
+    <AppFooter />
+  </div>
 </template>
