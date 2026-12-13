@@ -1,0 +1,5 @@
+.home-banner {
+    width: 100%;
+    height: clamp(10rem, 25vw, 20rem);
+    object-fit: cover;
+}
