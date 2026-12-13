@@ -35,13 +35,13 @@ function closeMenu() {
                         </li>
 
                         <li class="nav-item">
-                            <RouterLink class="nav-link" to="/recipes" @click="closeMenu">
+                            <RouterLink class="nav-link" to="/recept" @click="closeMenu">
                                 Recept
                             </RouterLink>
                         </li>
 
                         <li class="nav-item">
-                            <RouterLink class="nav-link" to="/about" @click="closeMenu">
+                            <RouterLink class="nav-link" to="/om-vue" @click="closeMenu">
                                 Om Vue
                             </RouterLink>
                         </li>
