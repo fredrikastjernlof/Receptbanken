@@ -1,6 +1,9 @@
 <script setup>
 import { ref } from 'vue'
-import { RouterLink } from 'vue-router'
+import { RouterLink, useRoute } from 'vue-router'
+import { Icon } from '@iconify/vue'
+
+const route = useRoute()
 
 const isMenuOpen = ref(false)
 
@@ -15,8 +18,9 @@ function closeMenu() {
             <div class="container">
 
                 <!-- Logo and brand -->
-                <RouterLink class="navbar-brand" to="/" @click="closeMenu">
-                    Receptbanken
+                <RouterLink class="navbar-brand d-flex align-items-center gap-2" to="/" @click="closeMenu">
+                    <Icon icon="mdi:chef-hat" class="brand-icon" aria-hidden="true" />
+                    <span>Receptbanken</span>
                 </RouterLink>
 
                 <!-- Mobile menu button -->
@@ -35,7 +39,8 @@ function closeMenu() {
                         </li>
 
                         <li class="nav-item">
-                            <RouterLink class="nav-link" to="/recept" @click="closeMenu">
+                            <RouterLink class="nav-link" to="/recept"
+                                :class="{ 'router-link-active': route.path.startsWith('/recept/') }" @click="closeMenu">
                                 Recept
                             </RouterLink>
                         </li>

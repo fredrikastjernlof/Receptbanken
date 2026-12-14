@@ -78,6 +78,9 @@ function openEditForm() {
         </p>
 
         <div v-else-if="recipe">
+            <RouterLink :to="{ name: 'recept' }" class="d-inline-block mb-4 text-secondary">
+                &larr; Tillbaka till recepten
+            </RouterLink>
             <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-3">
                 <h1 class="mb-0">{{ recipe.name }}</h1>
 
