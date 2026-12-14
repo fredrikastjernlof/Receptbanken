@@ -1,9 +1,11 @@
 <script setup>
 import { ref, onMounted } from 'vue';
+import RecipeForm from '@/components/RecipeForm.vue';
 
 const recipes = ref([]);
 const loading = ref(true);
 const errorMessage = ref('');
+const showRecipeForm = ref(false);
 
 onMounted(async () => {
   try {
@@ -28,6 +30,9 @@ onMounted(async () => {
 
     <h1>Våra recept</h1>
     <p>Här hittar du alla våra recept.</p>
+    <button type="button" class="btn btn-warning" @click="showRecipeForm = true">
+      + Lägg till nytt recept
+    </button>
 
     <section class="mt-4">
       <h2>Receptlista</h2>
@@ -50,6 +55,7 @@ onMounted(async () => {
         </li>
       </ul>
     </section>
+    <RecipeForm v-if="showRecipeForm" @close="showRecipeForm = false" />
 
   </main>
 </template>
