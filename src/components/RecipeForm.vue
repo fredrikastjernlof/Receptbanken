@@ -7,6 +7,10 @@ const props = defineProps({
     recipeToEdit: {
         type: Object,
         default: null
+    },
+    saveErrorMessage: {
+        type: String,
+        default: ''
     }
 });
 
@@ -112,8 +116,8 @@ function removeIngredient(index) {
 
 // Function to edit an ingredient
 function editIngredient(index) {
-    ingredientInput.value = { 
-        ...recipe.value.ingredients[index] 
+    ingredientInput.value = {
+        ...recipe.value.ingredients[index]
     };
     editingIngredientIndex.value = index;
 }
@@ -304,13 +308,15 @@ function handleSubmit() {
 
                     </form>
                 </div>
-
+                <div v-if="saveErrorMessage" class="alert alert-danger mx-3 mt-3 mb-0" role="alert">
+                    {{ saveErrorMessage }}
+                </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" @click="emit('close')">
+                    <button type="button" class="btn btn-danger" @click="emit('close')">
                         Avbryt
                     </button>
 
-                    <button type="submit" form="recipe-form" class="btn btn-primary">
+                    <button type="submit" form="recipe-form" class="btn btn-warning">
                         Spara recept
                     </button>
                 </div>

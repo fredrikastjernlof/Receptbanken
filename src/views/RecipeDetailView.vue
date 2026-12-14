@@ -1,13 +1,17 @@
 <script setup>
 import { onMounted, ref } from 'vue';
 import { useRoute } from 'vue-router';
-import { getRecipeById } from '@/services/recipeService';
+import { getRecipeById, updateRecipe, deleteRecipe } from '@/services/recipeService';
+import RecipeForm from '@/components/RecipeForm.vue';
+
 
 const route = useRoute();
 
 const recipe = ref(null);
 const loading = ref(true);
 const errorMessage = ref('');
+const showRecipeForm = ref(false);
+const updateErrorMessage = ref('');
 
 onMounted(async () => {
     try {
@@ -19,6 +23,24 @@ onMounted(async () => {
         loading.value = false;
     }
 });
+
+async function saveUpdatedRecipe(recipeData) {
+    updateErrorMessage.value = '';
+
+    try {
+        const updatedRecipe = await updateRecipe(route.params.id, recipeData);
+        recipe.value = updatedRecipe;
+        showRecipeForm.value = false;
+    } catch (error) {
+        console.error(error);
+        updateErrorMessage.value = 'Det gick inte att uppdatera receptet. Försök igen.';
+    }
+}
+
+function openEditForm() {
+    updateErrorMessage.value = '';
+    showRecipeForm.value = true;
+}
 </script>
 
 <template>
@@ -30,8 +52,13 @@ onMounted(async () => {
         </p>
 
         <div v-else-if="recipe">
-            <h1>{{ recipe.name }}</h1>
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-3">
+                <h1 class="mb-0">{{ recipe.name }}</h1>
 
+                <button type="button" class="btn btn-warning flex-shrink-0" @click="openEditForm">
+                    Redigera recept
+                </button>
+            </div>
             <p>Tillagningstid: {{ recipe.cookTime }} minuter</p>
             <p>{{ recipe.tested ? 'Testat' : 'Inte testat' }}</p>
 
@@ -53,5 +80,7 @@ onMounted(async () => {
                 <p class="recipe-instructions">{{ recipe.instructions }}</p>
             </section>
         </div>
+        <RecipeForm v-if="showRecipeForm && recipe" :recipe-to-edit="recipe" :save-error-message="updateErrorMessage"
+            @close="showRecipeForm = false" @save="saveUpdatedRecipe" />
     </main>
 </template>
