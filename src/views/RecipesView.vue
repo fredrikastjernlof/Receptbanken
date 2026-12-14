@@ -1,21 +1,17 @@
 <script setup>
 import { ref, onMounted } from 'vue';
 import RecipeForm from '@/components/RecipeForm.vue';
+import { getRecipes, createRecipe } from '@/services/recipeService.js';
 
 const recipes = ref([]);
 const loading = ref(true);
 const errorMessage = ref('');
 const showRecipeForm = ref(false);
+const saveErrorMessage = ref('');
 
 onMounted(async () => {
   try {
-    const response = await fetch('http://localhost:3000/recipes');
-    if (!response.ok) {
-      throw new Error(`Något gick fel vid hämtning av recept. Status: ${response.status}`);
-    }
-    recipes.value = await response.json();
-
-    console.log('Recept hämtade:', recipes.value);
+    recipes.value = await getRecipes();
   } catch (error) {
     console.error(error);
     errorMessage.value = 'Det gick inte att hämta recepten. Försök igen senare.';
@@ -23,6 +19,19 @@ onMounted(async () => {
     loading.value = false;
   }
 });
+
+async function saveRecipe(recipeData) {
+  saveErrorMessage.value = '';
+
+  try {
+    const newRecipe = await createRecipe(recipeData);
+    recipes.value.push(newRecipe);
+    showRecipeForm.value = false;
+  } catch (error) {
+    console.error(error);
+    saveErrorMessage.value = 'Det gick inte att spara receptet. Försök igen.';
+  }
+}
 </script>
 
 <template>
@@ -33,6 +42,10 @@ onMounted(async () => {
     <button type="button" class="btn btn-warning" @click="showRecipeForm = true">
       + Lägg till nytt recept
     </button>
+
+    <p v-if="saveErrorMessage" class="text-danger mt-3">
+      {{ saveErrorMessage }}
+    </p>
 
     <section class="mt-4">
       <h2>Receptlista</h2>
@@ -55,7 +68,7 @@ onMounted(async () => {
         </li>
       </ul>
     </section>
-    <RecipeForm v-if="showRecipeForm" @close="showRecipeForm = false" />
+    <RecipeForm v-if="showRecipeForm" @close="showRecipeForm = false" @save="saveRecipe" />
 
   </main>
 </template>
