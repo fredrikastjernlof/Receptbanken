@@ -28,3 +28,14 @@ export async function createRecipe(recipeData) {
     return await response.json();
 }
 
+// Get a single recipe by ID from the API
+export async function getRecipeById(id) {
+    const response = await fetch(`${API_URL}/${id}`);
+
+    if (!response.ok) {
+        throw new Error(`Kunde inte hämta receptet. Status: ${response.status}`);
+    }
+
+    return await response.json();
+}
+

@@ -2,6 +2,7 @@
 import { ref, onMounted } from 'vue';
 import RecipeForm from '@/components/RecipeForm.vue';
 import { getRecipes, createRecipe } from '@/services/recipeService.js';
+import RecipeList from '@/components/RecipeList.vue';
 
 const recipes = ref([]);
 const loading = ref(true);
@@ -62,11 +63,7 @@ async function saveRecipe(recipeData) {
         <p>Inga recept hittades.</p>
       </div>
 
-      <ul v-else class="list-unstyled">
-        <li v-for="recipe in recipes" :key="recipe._id">
-          {{ recipe.name }}
-        </li>
-      </ul>
+      <RecipeList v-else :recipes="recipes" />
     </section>
     <RecipeForm v-if="showRecipeForm" @close="showRecipeForm = false" @save="saveRecipe" />
 

@@ -20,6 +20,11 @@ const router = createRouter({
       path: '/om-vue',
       name: 'om-vue',
       component: AboutView,
+    },
+    {
+      path: '/recipes/:id',
+      name: 'recipe-detail',
+      component: () => import('@/views/RecipeDetailView.vue')
     }
   ],
 })
