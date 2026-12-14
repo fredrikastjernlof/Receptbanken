@@ -27,7 +27,7 @@
         </p>
 
         <p class="mb-4">
-          Så välkommen in och kika bland recepten. Kanske hittar vi
+          Så välkommen in och kika bland recepten. Kanske hittar du
           nästa favoritmiddag här!
         </p>
 
