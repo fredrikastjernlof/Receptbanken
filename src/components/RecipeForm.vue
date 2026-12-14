@@ -312,8 +312,8 @@ function handleSubmit() {
                     {{ saveErrorMessage }}
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-danger" @click="emit('close')">
-                        Avbryt
+                    <button type="button" class="btn btn-secondary" @click="emit('close')">
+                       Avbryt
                     </button>
 
                     <button type="submit" form="recipe-form" class="btn btn-warning">

@@ -1,17 +1,22 @@
 <script setup>
 import { onMounted, ref } from 'vue';
-import { useRoute } from 'vue-router';
+import { useRoute, useRouter } from 'vue-router';
 import { getRecipeById, updateRecipe, deleteRecipe } from '@/services/recipeService';
 import RecipeForm from '@/components/RecipeForm.vue';
+import ConfirmDialog from '@/components/ConfirmDialog.vue';
 
 
 const route = useRoute();
+const router = useRouter();
 
 const recipe = ref(null);
 const loading = ref(true);
 const errorMessage = ref('');
 const showRecipeForm = ref(false);
+const showConfirmDialog = ref(false);
 const updateErrorMessage = ref('');
+const deleteErrorMessage = ref('');
+const deleting = ref(false);
 
 onMounted(async () => {
     try {
@@ -37,6 +42,27 @@ async function saveUpdatedRecipe(recipeData) {
     }
 }
 
+async function handleDeleteRecipe() {
+    deleteErrorMessage.value = '';
+    deleting.value = true;
+
+    try {
+        await deleteRecipe(route.params.id);
+        showConfirmDialog.value = false;
+        await router.push({ name: 'recept' });
+    } catch (error) {
+        console.error(error);
+        deleteErrorMessage.value = 'Det gick inte att ta bort receptet. Försök igen.';
+    } finally {
+        deleting.value = false;
+    }
+}
+
+function openDeleteDialog() {
+    deleteErrorMessage.value = '';
+    showConfirmDialog.value = true;
+}
+
 function openEditForm() {
     updateErrorMessage.value = '';
     showRecipeForm.value = true;
@@ -55,9 +81,15 @@ function openEditForm() {
             <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-3">
                 <h1 class="mb-0">{{ recipe.name }}</h1>
 
-                <button type="button" class="btn btn-warning flex-shrink-0" @click="openEditForm">
-                    Redigera recept
-                </button>
+                <div class="d-flex flex-wrap gap-2">
+                    <button type="button" class="btn btn-warning" @click="openEditForm">
+                        Redigera recept
+                    </button>
+
+                    <button type="button" class="btn btn-outline-danger" @click="openDeleteDialog">
+                        Ta bort recept
+                    </button>
+                </div>
             </div>
             <p>Tillagningstid: {{ recipe.cookTime }} minuter</p>
             <p>{{ recipe.tested ? 'Testat' : 'Inte testat' }}</p>
@@ -82,5 +114,8 @@ function openEditForm() {
         </div>
         <RecipeForm v-if="showRecipeForm && recipe" :recipe-to-edit="recipe" :save-error-message="updateErrorMessage"
             @close="showRecipeForm = false" @save="saveUpdatedRecipe" />
+        <ConfirmDialog v-if="showConfirmDialog" :message="`Är du säker på att du vill ta bort ${recipe.name}?`"
+            :error-message="deleteErrorMessage" :deleting="deleting" @confirm="handleDeleteRecipe"
+            @cancel="showConfirmDialog = false" />
     </main>
 </template>

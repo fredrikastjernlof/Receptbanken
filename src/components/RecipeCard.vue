@@ -9,7 +9,7 @@ defineProps({
 
 <template>
     <RouterLink
-        :to="`/recipes/${recipe._id}`"
+        :to="{ name: 'recept-detaljer', params: { id: recipe._id } }"
         class="text-decoration-none text-reset"
     >
         <article class="card h-100">

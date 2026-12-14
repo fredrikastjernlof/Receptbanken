@@ -22,8 +22,8 @@ const router = createRouter({
       component: AboutView,
     },
     {
-      path: '/recipes/:id',
-      name: 'recipe-detail',
+      path: '/recept/:id',
+      name: 'recept-detaljer',
       component: () => import('@/views/RecipeDetailView.vue')
     }
   ],
