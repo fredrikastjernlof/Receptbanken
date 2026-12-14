@@ -38,8 +38,8 @@ async function saveRecipe(recipeData) {
 <template>
   <main class="container py-5">
 
-    <h1>Våra recept</h1>
-    <p>Här hittar du alla våra recept.</p>
+    <h1>Mina recept</h1>
+    <p>Här hittar du alla mina recept.</p>
     <button type="button" class="btn btn-warning" @click="showRecipeForm = true">
       + Lägg till nytt recept
     </button>
