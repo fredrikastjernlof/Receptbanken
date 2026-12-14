@@ -128,7 +128,7 @@ npm run preview
 
 Laborationen redovisas genom en videodemonstration av applikationens funktionalitet.
 
-[Länk till videodemonstration](link)
+[Länk till videodemonstration](https://youtu.be/q6nWA1AI5ic) 
 
 ---
 
